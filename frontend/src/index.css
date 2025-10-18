@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* Tailwind v4 theme tokens */
+@theme {
+  --color-space-black: #0a0b1e;
+  --color-space-dark: #1a1b2e;
+  --color-space-blue: #16213e;
+  --color-space-electric: #00d4ff;
+  --color-space-violet: #8b5cf6;
+  --color-space-purple: #a855f7;
+
+  --color-celestial-gold: #fbbf24;
+  --color-celestial-silver: #e5e7eb;
+  --color-celestial-nebula: #ec4899;
+
+  --font-exo: "Exo 2", sans-serif;
+  --font-space: "Space Grotesk", sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-space-black);
+    color: #ffffff;
+    font-family: var(--font-exo);
+    margin: 0;
+    min-height: 100vh;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-space-electric to-space-violet text-white px-6 py-3 rounded-lg font-medium transition-all duration-300 hover:shadow-lg hover:shadow-space-electric/25 hover:scale-105;
+  }
+  
+  .btn-secondary {
+    @apply bg-space-dark border border-space-electric text-space-electric px-6 py-3 rounded-lg font-medium transition-all duration-300 hover:bg-space-electric hover:text-white;
+  }
+  
+  .card {
+    @apply bg-space-dark/50 backdrop-blur-sm border border-space-blue/30 rounded-xl p-6 shadow-xl;
+  }
+  
+  .glass-effect {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+  
+  .text-glow {
+    @apply text-space-electric drop-shadow-[0_0_10px_rgba(0,212,255,0.5)];
+  }
+  
+  .constellation-star {
+    @apply absolute w-1 h-1 bg-white rounded-full;
+    animation: twinkle 3s ease-in-out infinite;
+  }
+}
+
+/* Keyframes used by the animated stars */
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
